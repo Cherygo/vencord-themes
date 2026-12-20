@@ -1,9 +1,9 @@
 # Zero Two Vencord themes
 
-## Keep the two editions independent
+## Keep the three editions independent
 
-- Thorn Garden uses gallery scene 3 (`art/roses-4K.jpg`). Phantom Signal uses scene 4 (`art/signal-4K.jpg`). Preserve both source images when updating the themes. The other gallery studies are kept outside this repository.
-- Edit the shared rules in `src/` and keep each palette, Home icon and motion specific to its scene. Rebuild both outputs after shared changes. Avoid hand-editing generated CSS.
+- Thorn Garden uses gallery scene 3 (`art/roses-4K.jpg`). Phantom Signal uses scene 4 (`art/signal-4K.jpg`). Phantom Sunset uses the separate recolored scene (`art/sunset-4K.jpg`). Preserve all three source images when updating the themes. The other gallery studies are kept outside this repository.
+- Edit the shared rules in `src/` and keep each palette, Home icon and motion specific to its scene. Rebuild all three outputs after shared changes. Avoid hand-editing generated CSS.
 - Each `Zero-Two-*.theme.css` must work on its own in Vencord. Embed only its own artwork and effects. Check the decoded 3840 × 2160 image, fine detail and file size after compression.
 
 ## Polish the interface

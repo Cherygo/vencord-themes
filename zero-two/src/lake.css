@@ -1,0 +1,49 @@
+/* One unit in the 1600 × 900 cover crop. Only the disc rotates.
+   The stationary cutout follows the horns, hair and shoulder. */
+#app-mount {
+    --sakura-motion: none;
+    --zt-unit: max(.0625vw, .111111111vh);
+}
+
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+    #app-mount :is([class^="app_"], [class*=" app_"], [class^="layers_"], [class*=" layers_"])
+        > :is([class^="bg_"], [class*=" bg_"]) {
+        --zt-disc-tint: rgb(var(--zt-ink) / var(--zt-tint));
+        --zt-disc: linear-gradient(var(--zt-disc-tint), var(--zt-disc-tint)), url("disc.svg") center / contain no-repeat;
+        position: fixed;
+        inset: calc(50% - 434 * var(--zt-unit)) auto auto calc(50% - 199 * var(--zt-unit));
+        width: calc(508 * var(--zt-unit));
+        aspect-ratio: 1;
+        pointer-events: none;
+        opacity: var(--zt-disc-opacity, 1);
+        mask: url("silhouette.svg") center / contain no-repeat;
+        background: var(--zt-disc);
+        border-radius: 50%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        #app-mount :is([class^="app_"], [class*=" app_"], [class^="layers_"], [class*=" layers_"])
+            > :is([class^="bg_"], [class*=" bg_"])::before {
+            content: "";
+            display: var(--zt-motion);
+            position: absolute;
+            inset: 0;
+            background: var(--zt-disc);
+            border-radius: inherit;
+            animation: zt-rotate 120s linear infinite;
+            animation-play-state: var(--zt-spin, running);
+        }
+    }
+}
+
+@keyframes zt-rotate {
+    to { transform: rotate(1turn); }
+}
+
+/* The 1600 × 160 strip starts 160 units below center in the artwork. */
+#app-mount::after {
+    inset: 50% auto auto 0;
+    aspect-ratio: 10;
+    min-height: 17.777778%;
+    transform: translateY(100%);
+}

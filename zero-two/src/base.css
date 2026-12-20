@@ -60,7 +60,7 @@
     --zt-popover-shadow: 0 4px 12px rgb(27 12 33 / 17%);
 }
 
-/* Both effects share the wallpaper's bounds, even if Discord offsets its inner panes. */
+/* The drifting layer and shimmer share the wallpaper's bounds, even if Discord offsets its inner panes. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (prefers-contrast: no-preference) {
     #app-mount::before,
     #app-mount::after {
@@ -72,6 +72,7 @@
     }
 
     #app-mount::before {
+        content: var(--zt-drift-content, "");
         z-index: -2;
         background-image: var(--zt-drift);
         inset: var(--zt-drift-inset);

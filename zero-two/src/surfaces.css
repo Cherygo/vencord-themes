@@ -15,9 +15,51 @@
     background: transparent;
 }
 
+/* Forum lists and post chats paint their own opaque surface inside the chat.
+   Let Discord's chat background token clear those inner layers only. */
+#app-mount :is([class^="chat_"], [class*=" chat_"], [class*="channelViewMainPanel_"], [class*="chatLayerWrapper_"]) {
+    --background-gradient-chat: transparent;
+}
+
+#app-mount [class*="chatLayerWrapper_"] > [class*="container_"],
+#app-mount [class*="chatLayerWrapper_"] [class*="chatTarget_"] {
+    background: transparent;
+    border-color: var(--zt-edge);
+}
+
+#app-mount [class*="chatLayerWrapper_"] > [class*="floating_"] {
+    background: var(--zt-menu-surface);
+}
+
 /* Stronger backdrop tint in server chats and DMs without root :has() invalidation. */
 #app-mount :is([class^="chat_"], [class*=" chat_"]) {
     background: rgb(var(--zt-ink) / clamp(0, (var(--zt-chat-tint) - var(--zt-tint)) / max(0.001, 1 - var(--zt-tint)), 1));
+}
+
+/* Keep the warning palette intact outside highlighted messages. */
+@media (forced-colors: none) {
+    #app-mount :is([class^="mentioned_"], [class*=" mentioned_"]) {
+        --message-mentioned-background-default: rgb(var(--zt-key) / 14%);
+        --message-mentioned-background-hover: rgb(var(--zt-key) / 22%);
+        --mention-background: var(--zt-surface);
+        --mention-foreground: var(--zt-accent);
+    }
+
+    #app-mount :is([class^="mentioned_"], [class*=" mentioned_"])::before {
+        background: var(--zt-accent);
+        width: 3px;
+    }
+
+    #app-mount :is([class^="mentioned_"], [class*=" mentioned_"]) .mention {
+        background: var(--mention-background);
+        color: var(--mention-foreground);
+        font-weight: 600;
+    }
+
+    #app-mount :is([class^="mentioned_"], [class*=" mentioned_"]) .mention.interactive:hover {
+        background: var(--zt-accent);
+        color: rgb(var(--zt-ink));
+    }
 }
 
 /* Only the outer Friends surface needs to detect the tab body. */
@@ -968,7 +1010,7 @@
 }
 
 #app-mount [class*="mainCard_"] {
-    background: var(--zt-activity-bg);
+    background: rgb(var(--zt-panel) / 62%);
     border: 1px solid var(--zt-edge);
     color: var(--zt-text);
 }

@@ -1,0 +1,33 @@
+/**
+ * @name Zero Two • Phantom Sunset
+ * @author Cherygo
+ * @version 1.0.0
+ * @description Pink hair, a sunset lake and a slowly turning black-and-white yin-yang. Embedded 4K artwork.
+ */
+
+:root {
+    --zt-dark-tint: .34;
+    --zt-dark-chat: .72;
+    --zt-light-tint: .55;
+    --zt-light-chat: .84;
+}
+
+#app-mount {
+    --zt-drift-content: none;
+    --zt-disc-opacity: .83;
+    --zt-ink: 24 13 24;
+    --zt-panel: 45 26 39;
+    --zt-raised: 75 40 52;
+    --zt-key: 255 185 142;
+    --zt-text: #fff8f2;
+    --zt-muted: #f2dcd7;
+}
+
+.theme-light #app-mount {
+    --zt-ink: 255 246 235;
+    --zt-panel: 255 241 229;
+    --zt-raised: 255 224 205;
+    --zt-key: 147 47 20;
+    --zt-text: #301321;
+    --zt-muted: #613844;
+}
